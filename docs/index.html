@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeForPeople: the open-source alternative to OpenAI Skydive</title>
+<meta name="description" content="FreeForPeople is a free, open-source (MIT) alternative to OpenAI Skydive for macOS. Talk to your computer and it sees the screen and clicks, types and scrolls in your apps, with any model: OpenAI, Anthropic, Gemini, OpenRouter or a local model.">
+<link rel="canonical" href="https://jeevankag2006-tech.github.io/freeforpeople-ai/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreeForPeople">
+<meta property="og:title" content="FreeForPeople: the open-source alternative to OpenAI Skydive">
+<meta property="og:description" content="Talk to your computer. FreeForPeople sees the screen and acts in your apps. Free, MIT, any model, macOS 14+.">
+<meta property="og:url" content="https://jeevankag2006-tech.github.io/freeforpeople-ai/">
+<meta property="og:image" content="https://jeevankag2006-tech.github.io/freeforpeople-ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jeevankag2006-tech.github.io/freeforpeople-ai/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jeevankag2006-tech.github.io/freeforpeople-ai/#app",
+      "name": "FreeForPeople",
+      "description": "Open-source alternative to OpenAI Skydive. You talk to your computer and it sees the screen and acts (clicks, types, scrolls) in your apps. Works with OpenAI, Anthropic, Google Gemini, OpenRouter or a local model (Ollama, LM Studio).",
+      "url": "https://jeevankag2006-tech.github.io/freeforpeople-ai/",
+      "sameAs": ["https://github.com/jeevankag2006-tech/freeforpeople-ai"],
+      "downloadUrl": "https://github.com/jeevankag2006-tech/freeforpeople-ai",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14 or later (Apple silicon)",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Voice and text control of your Mac",
+        "Sees the screen and clicks, types and scrolls in your apps",
+        "Any model: OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, LM Studio",
+        "Background mode: acts inside an app without moving your mouse pointer",
+        "MCP server so Claude Code, Codex and Cursor can drive it",
+        "Confirmation before sending messages, deleting, buying or paying, enforced in code on your Mac",
+        "Press Esc twice to stop everything",
+        "No telemetry"
+      ],
+      "dateModified": "2026-12-15"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jeevankag2006-tech.github.io/freeforpeople-ai/#site",
+      "name": "FreeForPeople",
+      "url": "https://jeevankag2006-tech.github.io/freeforpeople-ai/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<p class="wrap" style="padding-top: 12px; font-size: 13px;">Independent MIT-licensed derivative. Release downloads are available only after publication; demo graphics are illustrative.</p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="FreeForPeople home">
+      <img class="light" src="assets/freeforpeople-logo-light.png" alt="FreeForPeople" width="107" height="24">
+      <img class="dark" src="assets/freeforpeople-logo-dark.png" alt="FreeForPeople" width="107" height="24">
+    </a>
+    <nav aria-label="Main">
+      <a href="freeforpeople-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="what-leaves-your-computer/">Privacy</a>
+      <a class="nav-gh" href="https://github.com/jeevankag2006-tech/freeforpeople-ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>The open-source alternative to OpenAI Skydive</h1>
+    <p class="lede">Talk to your Mac. FreeForPeople sees the screen and clicks, types and scrolls in your apps, with any model you choose.</p>
+    <a class="btn" href="https://github.com/jeevankag2006-tech/freeforpeople-ai">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
+      Star on GitHub
+    </a>
+    <p class="stars">New independently branded project; release pending.</p>
+    <div class="hero-media">
+      <img src="assets/freeforpeople-hook-talk-small.gif" alt="FreeForPeople in motion: you say what you want, and the FreeForPeople companion flies to the right spot on the screen and does it." width="600" height="600" loading="eager">
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 id="install">Install</h2>
+    <p>You need macOS 14 or later on Apple silicon, the Command Line Tools and Python 3.11+ (or <a href="https://docs.astral.sh/uv/">uv</a>). Xcode is not needed.</p>
+<pre><code><span class="c"># 1. Command Line Tools, if you do not have them</span>
+xcode-select --install
+
+<span class="c"># 2. Get FreeForPeople and build it (Python brain + FreeForPeople.app)</span>
+git clone https://github.com/jeevankag2006-tech/freeforpeople-ai
+cd freeforpeople-ai
+make app
+
+<span class="c"># 3. Open it</span>
+open app/build/FreeForPeople.app</code></pre>
+    <p>Onboarding asks for three macOS permissions, lets you pick a model and paste its key (saved in your login Keychain), then runs a dry run that shows where it would click and clicks nothing. No key yet? Pick <b>Demo</b>, a scripted model that needs no key and no network.</p>
+
+    <h2>Why FreeForPeople</h2>
+    <ul>
+      <li><b>Any model.</b> OpenAI, Anthropic, Google Gemini, OpenRouter, or a local model with Ollama or LM Studio. OpenAI Skydive works only with OpenAI's model.</li>
+      <li><b>Free.</b> MIT licensed. You pay only your own model API usage, or nothing with a local model. Skydive needs a ChatGPT Pro plan ($100+ a month) or a Business Premium seat.</li>
+      <li><b>Background mode.</b> Acts inside an app without moving your mouse pointer, so you keep working.</li>
+      <li><b>Safety checks in code.</b> A confirmation before sending messages, deleting, buying or paying is enforced on your Mac, not left to the model. Press Esc twice to stop everything.</li>
+      <li><b>You know what it sends.</b> FreeForPeople shows what it sends and to which model, you can limit capture to the one app you pick, and there is no telemetry. <a href="what-leaves-your-computer/">What leaves your computer</a>.</li>
+      <li><b>Other agents can drive it.</b> An MCP server lets Claude Code, Codex and Cursor use it.</li>
+      <li><b>Tested.</b> Over 300 automated tests; dependencies pinned to exact versions.</li>
+    </ul>
+
+    <h2>Project status</h2>
+<p>Source distribution is ready for review and local builds. Public releases are pending.</p>
+
+    <h2>Read next</h2>
+    <ul class="links">
+      <li><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a><br><span class="muted small">Verdict, comparison table and FAQ, dated 15 Dec 2026.</span></li>
+      <li><a href="freeforpeople-vs-openai-skydive/">FreeForPeople vs OpenAI Skydive</a><br><span class="muted small">Models, price, platforms, region limits and safety, side by side.</span></li>
+      <li><a href="freeforpeople-vs-opensky/">FreeForPeople vs Opensky</a><br><span class="muted small">The two open-source OpenAI Skydive alternatives, compared.</span></li>
+      <li><a href="openai-skydive-alternative-windows/">OpenAI Skydive alternative for Windows</a> and <a href="openai-skydive-alternative-linux/">for Linux</a><br><span class="muted small">What runs there today. FreeForPeople runs on macOS, with Windows and Linux in preview.</span></li>
+      <li><a href="openai-skydive-alternative-france-eu/">OpenAI Skydive alternative in France and the EU</a><br><span class="muted small">No Business Premium seat needed, and data can stay on your Mac.</span></li>
+      <li><a href="what-leaves-your-computer/">What leaves your computer</a><br><span class="muted small">Frames, audio and accessibility text, per provider.</span></li>
+    </ul>
+
+    <div class="cta">
+      <p>If FreeForPeople is useful to you, star it on GitHub. It helps other people find it.</p>
+      <a class="btn" href="https://github.com/jeevankag2006-tech/freeforpeople-ai">Star on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav class="wrap guides" aria-label="Guides"><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a> · <a href="freeforpeople-vs-openai-skydive/">FreeForPeople vs OpenAI Skydive</a> · <a href="freeforpeople-vs-opensky/">FreeForPeople vs Opensky</a> · <a href="openai-skydive-alternative-windows/">For Windows</a> · <a href="openai-skydive-alternative-linux/">For Linux</a> · <a href="openai-skydive-alternative-france-eu/">France and the EU</a> · <a href="what-leaves-your-computer/">What leaves your computer</a></nav>
+  <div class="wrap">
+    <span>FreeForPeople is open source under the MIT license. Not affiliated with OpenAI.</span>
+    <span><a href="https://github.com/jeevankag2006-tech/freeforpeople-ai">GitHub</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">Sitemap</a></span>
+  </div>
+</footer>
+</body>
+</html>

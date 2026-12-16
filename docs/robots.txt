@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jeevankag2006-tech.github.io/freeforpeople-ai/sitemap.xml
