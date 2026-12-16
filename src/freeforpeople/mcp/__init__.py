@@ -25,7 +25,9 @@ class LocalHTTP(FastMCP):
     def streamable_http_app(self):
         token = os.environ.get("FREEFORPEOPLE_MCP_TOKEN", "")
         if len(token) < 32 or not token.isascii() or not token.isprintable() or " " in token:
-            raise ValueError("Set FREEFORPEOPLE_MCP_TOKEN to a random token (32+ printable ASCII characters, no spaces)")
+            raise ValueError(
+                "Set FREEFORPEOPLE_MCP_TOKEN to a random token (32+ printable ASCII characters, no spaces)"
+            )
         expected = ("Bearer " + token).encode()
         app = super().streamable_http_app()
 

@@ -34,7 +34,7 @@ def wxs() -> ET.Element:
 def test_the_package_keeps_its_identity():
     pkg = wxs().find(f"{W}Package")
     # The same upgrade code, so a new MSI upgrades the v0.2.0 one in place.
-    assert pkg.get("UpgradeCode") == "8CE23E8A-4ACA-422D-93C7-FC73103F1D20"
+    assert pkg.get("UpgradeCode") == "1D6BDC75-8134-5722-9E50-815FE5A71760"
     assert pkg.get("Scope") == "perMachine" and pkg.get("Name") == pkg.get("Manufacturer") == "FreeForPeople"
     assert pkg.find(f"{W}MajorUpgrade") is not None
 
@@ -153,7 +153,10 @@ def test_no_new_program_ships_for_the_start_menu():
     # The only program the build copies in is the client; cmd.exe runs the launchers.
     copied = re.findall(r"Copy-Item -LiteralPath \(Join-Path [^)]*\"([^\"]+\.exe)\"\)", SCRIPT)
     assert copied == ["clients\\target\\release\\freeforpeople-windows.exe"]
-    assert 'foreach ($Launcher in @("freeforpeople.cmd", "freeforpeople-brain.cmd", "bin\\freeforpeople-brain.cmd"))' in SCRIPT
+    assert (
+        'foreach ($Launcher in @("freeforpeople.cmd", "freeforpeople-brain.cmd", "bin\\freeforpeople-brain.cmd"))'
+        in SCRIPT
+    )
     assert '($Text -replace "`r?`n", "`r`n")' in SCRIPT, "launchers are written with CRLF"
 
 

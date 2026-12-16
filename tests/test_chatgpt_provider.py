@@ -650,7 +650,9 @@ def test_stopping_mid_turn_interrupts_codex():
         await t.from_codex.put(
             {
                 "id": 7,
-                **note("item/tool/call", callId="c", tool="freeforpeople_commands", arguments={"lines": ["press cmd+t"]}),
+                **note(
+                    "item/tool/call", callId="c", tool="freeforpeople_commands", arguments={"lines": ["press cmd+t"]}
+                ),
             }
         )
 

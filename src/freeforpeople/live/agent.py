@@ -715,7 +715,9 @@ class LiveAgent:
             await asyncio.gather(job, return_exceptions=True)
         d = self.s.describe(self.s.tasks.get(task_id))
         note = (d.get("notes") or [""])[-1]
-        await self.backend.send_text(f"[FreeForPeople note] Delegated task #{task_id} ended ({d['state']}): {note}"[:500])
+        await self.backend.send_text(
+            f"[FreeForPeople note] Delegated task #{task_id} ended ({d['state']}): {note}"[:500]
+        )
 
     # ----------------------------------------------------------------- report
     def summary(self) -> dict[str, Any]:

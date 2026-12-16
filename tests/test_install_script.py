@@ -71,7 +71,11 @@ def mac_release(tmp_path):
     (app / "MacOS").mkdir(parents=True)
     (app / "Info.plist").write_bytes(
         plistlib.dumps(
-            {"CFBundleIdentifier": "test.freeforpeople.fake", "CFBundleExecutable": "FreeForPeople", "CFBundleVersion": "9.9"}
+            {
+                "CFBundleIdentifier": "test.freeforpeople.fake",
+                "CFBundleExecutable": "FreeForPeople",
+                "CFBundleVersion": "9.9",
+            }
         )
     )
     exe = app / "MacOS" / "FreeForPeople"

@@ -694,7 +694,10 @@ def plan(env: dict[str, str]) -> dict:
     """
     identity = env.get("FREEFORPEOPLE_SIGN_ID", "").strip()
     profile = env.get("FREEFORPEOPLE_NOTARY_PROFILE", "").strip()
-    key = [env.get(k, "").strip() for k in ("FREEFORPEOPLE_NOTARY_KEY", "FREEFORPEOPLE_NOTARY_KEY_ID", "FREEFORPEOPLE_NOTARY_ISSUER")]
+    key = [
+        env.get(k, "").strip()
+        for k in ("FREEFORPEOPLE_NOTARY_KEY", "FREEFORPEOPLE_NOTARY_KEY_ID", "FREEFORPEOPLE_NOTARY_ISSUER")
+    ]
     notary: list[str] = []
     missing: list[str] = []
     if profile:
@@ -705,7 +708,9 @@ def plan(env: dict[str, str]) -> dict:
         names = ("FREEFORPEOPLE_NOTARY_KEY", "FREEFORPEOPLE_NOTARY_KEY_ID", "FREEFORPEOPLE_NOTARY_ISSUER")
         missing = [n for n, v in zip(names, key) if not v]
     else:
-        missing = ["FREEFORPEOPLE_NOTARY_PROFILE (or FREEFORPEOPLE_NOTARY_KEY, FREEFORPEOPLE_NOTARY_KEY_ID, FREEFORPEOPLE_NOTARY_ISSUER)"]
+        missing = [
+            "FREEFORPEOPLE_NOTARY_PROFILE (or FREEFORPEOPLE_NOTARY_KEY, FREEFORPEOPLE_NOTARY_KEY_ID, FREEFORPEOPLE_NOTARY_ISSUER)"
+        ]
     if not identity:
         return {
             "mode": "adhoc",

@@ -25,7 +25,9 @@ class StubProcess:
 
 
 def make_bench(tmp_path):
-    return bench_live.Bench(Config(), freeforpeople=tmp_path / "freeforpeople", fixture=tmp_path / "fixture", out_dir=tmp_path)
+    return bench_live.Bench(
+        Config(), freeforpeople=tmp_path / "freeforpeople", fixture=tmp_path / "fixture", out_dir=tmp_path
+    )
 
 
 @pytest.mark.parametrize("source_rate", [16_000, 24_000, 44_100, 48_000])
@@ -219,7 +221,9 @@ def test_summary_and_table_report_runs_success_rate_median_p95_and_failures():
 
 
 def test_overlay_client_runs_the_same_client_with_the_companion():
-    bench = bench_live.Bench(Config(), freeforpeople=Path("/x/freeforpeople"), fixture=Path("/x/F.app"), out_dir=Path("/x"))
+    bench = bench_live.Bench(
+        Config(), freeforpeople=Path("/x/freeforpeople"), fixture=Path("/x/F.app"), out_dir=Path("/x")
+    )
     bench.port = 9
     headless = bench.client_args()
     assert "--overlay" not in headless

@@ -12,7 +12,9 @@
 
 use serde_json::{Map, Value};
 
-use freeforpeople_pycompat::text::{is_format_char, is_printable, is_printable_char, len, lower, prefix, round, squash};
+use freeforpeople_pycompat::text::{
+    is_format_char, is_printable, is_printable_char, len, lower, prefix, round, squash,
+};
 
 use crate::commands::{element_name, quote};
 

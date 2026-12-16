@@ -31,7 +31,7 @@ DENY = [
     "FREEFORPEOPLE run --LIVE --YES-LIVE --text hi",
     "uvx freeforpeople run --live --yes-live --text hi",
     "~/.local/bin/freeforpeople run --live --yes-live --text hi",
-    "fr''eefall run --live --yes-live --text hi",
+    "fr''eeforpeople run --live --yes-live --text hi",
     "cd ~; freeforpeople run --live --yes-live --text hi",
     "true && freeforpeople run --live --no-confirm --text hi",
     "freeforpeople-client connect --mode drive --confirmations off",
