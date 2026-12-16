@@ -1,77 +1,76 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/freeforpeople-logo-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/freeforpeople-logo-light.png">
-    <img src="assets/freeforpeople-logo-light.png" alt="FreeForPeople" width="320">
-  </picture>
-</h1>
+<div align="center">
 
-> **FreeForPeople AI** is an independently branded derivative of an MIT-licensed project. Original copyright and license are retained in [LICENSE](LICENSE). Existing features and historical benchmarks are inherited; this fork has not yet published verified releases. Build from source first.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/freeforpeople-logo-dark.png">
+  <img src="assets/freeforpeople-logo-light.png" width="300" alt="FreeForPeople AI logo">
+</picture>
 
+# FreeForPeople AI
 
-<p align="center">
-  <a href="https://github.com/jeevankag2006-tech/freeforpeople-ai/actions/workflows/ci.yml"><img src="https://github.com/jeevankag2006-tech/freeforpeople-ai/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/macOS-14%2B-black?logo=apple" alt="macOS 14 or later">
-</p>
+**Your voice. Your AI. Your freedom.**
 
-<p align="center"><b>An open-source voice and screen assistant. Talk, it helps.</b></p>
+An open-source voice and screen assistant for macOS, with flexible AI model providers and user-controlled desktop automation.
 
-<p align="center">
-  <img src="assets/freeforpeople-hook-talk-small.gif" alt="FreeForPeople in motion: you say what you want, and the FreeForPeople companion flies to the right spot on screen and does it." width="420">
-</p>
+[![Stars](https://img.shields.io/github/stars/jeevankag2006-tech/freeforpeople-ai?style=flat-square)](https://github.com/jeevankag2006-tech/freeforpeople-ai/stargazers)
+[![Forks](https://img.shields.io/github/forks/jeevankag2006-tech/freeforpeople-ai?style=flat-square)](https://github.com/jeevankag2006-tech/freeforpeople-ai/forks)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0D9488?style=flat-square)](LICENSE)
+[![macOS](https://img.shields.io/badge/macOS-14%2B-111827?style=flat-square&logo=apple)](#quick-start)
+[![CI](https://github.com/jeevankag2006-tech/freeforpeople-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/jeevankag2006-tech/freeforpeople-ai/actions/workflows/ci.yml)
 
-FreeForPeople is a voice and screen agent for macOS that works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter or a model running on your own machine. It streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.
+[Quick start](#quick-start) · [Features](#features) · [Privacy](#what-leaves-your-computer) · [Report a bug](https://github.com/jeevankag2006-tech/freeforpeople-ai/issues) · [Releases](https://github.com/jeevankag2006-tech/freeforpeople-ai/releases)
 
-## Install
+<img src="assets/freeforpeople-hook-talk-small.gif" width="520" alt="Illustrated concept demo of FreeForPeople AI">
 
-**Release status:** The GitHub release and website links below are planned destinations for this fork and will work only after publishing them. The demo and UI graphics are newly created illustrations, not recorded application screenshots.
+*Illustrated concept demo — not a recording of the running app.*
 
-macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/jeevankag2006-tech/freeforpeople-ai/releases).
+</div>
 
-<p>
-  <a href="https://github.com/jeevankag2006-tech/freeforpeople-ai/releases/latest/download/FreeForPeople-macOS.dmg"><img src="https://img.shields.io/badge/Download-FreeForPeople%20for%20macOS-black?style=for-the-badge&logo=apple" alt="Download FreeForPeople for macOS (DMG)"></a>
-</p>
+## Overview
 
-One line in Terminal (checks the SHA-256 before it installs anything, no sudo):
+FreeForPeople AI combines a native Swift macOS interface with a Python agent backend. It is designed to understand spoken or typed requests, use screen context, and assist with desktop tasks through configurable AI providers.
 
-```bash
-curl -fsSL https://jeevankag2006-tech.github.io/freeforpeople-ai/install.sh | sh
-```
+| Capability | What it offers |
+| --- | --- |
+| Voice and screen | Push-to-talk and screen-aware assistance |
+| Model choice | OpenAI, Anthropic, Gemini, OpenRouter and compatible local servers |
+| Control modes | Dry-run, Guide, Background and Drive |
+| Privacy controls | App-scoped screen sharing and optional local speech recognition |
+| Developer tools | CLI and MCP integration |
 
-Homebrew is not published yet. Use the one-line installer or the DMG above.
+**Project status:** Early-stage independent derivative of the MIT-licensed Freefall project. The capabilities and historical benchmarks below are inherited from upstream and have not all been independently validated in this distribution. Windows and Linux clients are experimental.
 
-From source (needs the Command Line Tools, `xcode-select --install`, no Xcode, and Python 3.11+ or [uv](https://docs.astral.sh/uv/)):
+## Quick start
 
-```bash
-git clone https://github.com/jeevankag2006-tech/freeforpeople-ai && cd freeforpeople-ai
-make app                      # Python brain in .venv + FreeForPeople.app, one command
-open app/build/FreeForPeople.app
-```
-
-**First open of the DMG.** FreeForPeople is not signed with an Apple Developer ID yet, so macOS blocks the first open:
-
-1. Drag FreeForPeople to Applications and open it once. macOS says it cannot check it.
-2. Open System Settings > Privacy & Security and click **Open Anyway** (on macOS 14 you can instead right-click the app and choose **Open**).
-
-Once is enough. The one-line installer skips this step: it checks the download against the release's `SHA256SUMS` first and only then clears the quarantine flag on FreeForPeople.app.
-
-The app starts its own brain. Onboarding asks for three permissions, lets you pick a model and paste its key (saved in your login Keychain), tells you plainly what it will send and to whom (see [What leaves your computer](#what-leaves-your-computer)), then runs a **dry run**: FreeForPeople plans steps on your real screen and shows where it would act, and clicks nothing. No key yet? Pick **Demo**, a scripted model that needs no key and no network.
-
-To try the same demo from the command line, run `freeforpeople run --provider fake:demo --decider local --text hi`. If the demo's usual click falls outside the screenshot, it uses the center instead.
-
-Terminal only, no app:
+**Requirements:** Apple Silicon Mac, macOS 14 or newer, Xcode Command Line Tools, Python 3.11+ or uv.
 
 ```bash
-make demo                     # scripted dry run, no key needed
-make doctor                   # what is missing, and how to fix it, in plain words
+git clone https://github.com/jeevankag2006-tech/freeforpeople-ai.git
+cd freeforpeople-ai && make app && open app/build/FreeForPeople.app
 ```
 
-To test provider access, run `freeforpeople doctor --ping`. This sends a short text request to each
-supported provider with a key and may incur charges. It uses your configured model for a matching
-text provider and defaults for the others. To test just one model, use
-`freeforpeople doctor --ping --ping-spec gemini:YOUR_MODEL_ID`. A ping that returns no text within
-20 tokens is inconclusive about model access and appears as a failed check.
+If Command Line Tools are missing, run `xcode-select --install` first.
+
+Start with the scripted Demo model and Dry-run mode. Review the permissions and provider data-sharing notices before enabling real desktop actions. Cloud model providers may charge separately for usage.
+
+```bash
+make demo
+make doctor
+```
+
+Check [Releases](https://github.com/jeevankag2006-tech/freeforpeople-ai/releases) for available builds. Do not assume a signed installer has been published.
+
+## Project identity
+
+| | |
+| --- | --- |
+| App | FreeForPeople AI |
+| Bundle identifier | `com.freeforpeople.ai` |
+| Maintainer | [Jeevan V](https://github.com/jeevankag2006-tech) |
+| License | MIT |
+
+## Support the project
+
+If you find the project useful, consider [starring it](https://github.com/jeevankag2006-tech/freeforpeople-ai), sharing feedback, or contributing a fix. Real-world testing and clear bug reports are especially welcome.
 
 ## How it works
 
@@ -379,21 +378,6 @@ Pointer lane (optional): with `FREEFORPEOPLE_POINTER=dexter` and `FREEFORPEOPLE_
 
 Measured from the end of speech to feedback, the first action and the first answer: [BENCHMARKS.md](BENCHMARKS.md). The benchmark runs offline with no model or network (`make bench-speed`), and the page is rendered from the committed raw runs.
 
-## FreeForPeople compared
-
-<p align="center">
-  <img src="assets/freeforpeople-feature-compare.png" alt="FreeForPeople compared with the two products in the table below on open source, models, platforms and price. FreeForPeople: MIT, any model, macOS, free apart from your model usage.">
-</p>
-
-| | FreeForPeople | OpenAI Skydive | HeyClicky |
-|---|---|---|---|
-| Open source | Yes, MIT | No | No (an old MIT snapshot exists) |
-| Models | Any: OpenAI, Anthropic, Gemini, OpenRouter, local | OpenAI only | Chosen by the vendor |
-| Platforms | macOS; Windows and Linux in preview | macOS | macOS and Windows |
-| Price | Free, you pay your model usage | ChatGPT Pro, from $100 a month | Free tier, $20 and $100 plans |
-
-Details for other products as of December 2026.
-
 ## Command grammar
 
 ```
@@ -481,7 +465,7 @@ Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
 **The app says it cannot find its brain.** Run `make app` in the FreeForPeople folder (it records where the brain lives), then click Retry. `make doctor` explains anything else that is missing.
 
-**Windows or Linux?** In preview. FreeForPeople runs on macOS 14 or later, and v0.2.0 adds a Windows preview (an MSI installer, not signed yet) and a Linux preview (an AppImage for X11 and Wayland), on the [releases page](https://github.com/jeevankag2006-tech/freeforpeople-ai/releases). Both still need more testing on real machines, so expect rough edges and please report what you find.
+**Windows or Linux?** In preview. FreeForPeople runs on macOS 14 or later, and v0.2.0 adds a Windows preview (an MSI installer, not signed yet) and a Linux preview (an AppImage for X11 and Wayland), in the upstream project. Check this fork’s [releases page](https://github.com/jeevankag2006-tech/freeforpeople-ai/releases) for published artifacts. Both still need more testing on real machines, so expect rough edges and please report what you find.
 
 <a id="intel-mac"></a>**Intel Mac?** Not supported in v0.2.0, and not tested. `FreeForPeople-macOS.dmg` is built for Apple silicon only. A source install (`make app`) stops at the `cryptography` package: since version 49 it ships no ready-made wheel for Intel Macs, so pip builds it, which needs a Rust toolchain and OpenSSL 3 (macOS only has LibreSSL). FreeForPeople does not pin an older `cryptography` because those versions have known security advisories. To try anyway, at your own risk: install Rust with [rustup](https://rustup.rs) and OpenSSL 3 (for example Homebrew's `openssl@3` formula), then run `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and `make app` (the [cryptography install docs](https://cryptography.io/en/latest/installation/#building-cryptography-on-macos) have the details). Other parts may still not work on an Intel Mac.
 
@@ -500,8 +484,8 @@ Pull requests are welcome. Tests run offline with no network and no real input. 
 make test                     # Python tests, then Swift tests (CI runs the same on macOS)
 ```
 
-## License
+## License and acknowledgments
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Original copyright © 2026 Freefall contributors, retained in full. FreeForPeople AI is independently branded and maintained by Jeevan V; original implementation and inherited features are credited to upstream contributors. See [REBRAND.md](REBRAND.md) for the scope of the rebranding.
 
 The optional pointer lane talks to [Dexter-1 0.8B](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B) by Steelman Labs, whose model and [server code](https://github.com/Steelman-Labs/dexter) are licensed under Apache 2.0. Neither is bundled; you run the server yourself.
